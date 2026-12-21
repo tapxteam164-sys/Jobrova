@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Job {
+  id            Int       @id @default(autoincrement())
+  sourceChannel String    @map("source_channel")
+  messageId     Int       @map("message_id")
+  part          Int       @default(0)
+  title         String?
+  company       String?
+  location      String?
+  salary        String?
+  deadline      DateTime? @db.Date
+  category      String?
+  applyEmail    String?   @map("apply_email")
+  applyLink     String?   @map("apply_link")
+  applyPhone    String?   @map("apply_phone")
+  details       Json?
+  rawText       String    @map("raw_text")
+  imageUrl      String?   @map("image_url")
+  postedAt      DateTime? @map("posted_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  @@unique([sourceChannel, messageId, part])
+  @@index([postedAt(sort: Desc)])
+  @@index([createdAt])
+  @@map("jobs")
+}
+
+// The bookmark: newest Telegram post already looked at, per channel
+model ChannelCursor {
+  channel   String   @id
+  lastMsgId Int      @map("last_msg_id")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("channel_cursors")
+}
+
+// Posts you deleted in the admin page. They are never collected again.
+model BlockedPost {
+  sourceChannel String   @map("source_channel")
+  messageId     Int      @map("message_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@id([sourceChannel, messageId])
+  @@map("blocked_posts")
+}
+
+// One row each time you press "Collect jobs" in the admin page
+model CollectRun {
+  id         Int       @id @default(autoincrement())
+  startedAt  DateTime  @default(now()) @map("started_at")
+  finishedAt DateTime? @map("finished_at")
+  status     String // running | done | failed
+  saved      Int       @default(0)
+  summary    Json?
+  error      String?
+
+  @@map("collect_runs")
+}
+
+// Anonymous visit tracking (no names, no IP addresses)
+model PageView {
+  id        Int      @id @default(autoincrement())
+  type      String // view | search
+  visitorId String   @map("visitor_id") // one browser, stored in the visitor's own browser
+  sessionId String   @map("session_id") // one visit (until the tab is closed)
+  entry     Boolean  @default(false) // first page of a visit
+  path      String
+  jobId     Int?     @map("job_id")
+  term      String?
+  referrer  String?
+  device    String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@index([visitorId, createdAt])
+  @@index([sessionId])
+  @@map("page_views")
+}
+
+// The owner's login for the admin page (created with: node scripts/create-admin.js)
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique // always saved in lowercase
+  passwordHash String   @map("password_hash") // the password is never stored, only this scrambled version
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("admin_users")
+}
+
+// Small settings kept in the database (the key that signs admin logins is made automatically)
+model AppSetting {
+  key   String @id
+  value String
+
+  @@map("app_settings")
+}

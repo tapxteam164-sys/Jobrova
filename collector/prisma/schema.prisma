@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Job {
+  id            Int       @id @default(autoincrement())
+  sourceChannel String    @map("source_channel")
+  messageId     Int       @map("message_id")
+  part          Int       @default(0)
+  title         String?
+  company       String?
+  location      String?
+  salary        String?
+  deadline      DateTime? @db.Date
+  category      String?
+  applyEmail    String?   @map("apply_email")
+  applyLink     String?   @map("apply_link")
+  applyPhone    String?   @map("apply_phone")
+  details       Json?
+  rawText       String    @map("raw_text")
+  imageUrl      String?   @map("image_url")
+  postedAt      DateTime? @map("posted_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  @@unique([sourceChannel, messageId, part])
+  @@index([postedAt(sort: Desc)])
+  @@map("jobs")
+}
+
+model ChannelCursor {
+  channel   String   @id
+  lastMsgId Int      @map("last_msg_id")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("channel_cursors")
+}

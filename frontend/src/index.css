@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* ---------- Colours: change these to re-theme the whole site ---------- */
+:root {
+  color-scheme: light;
+  --paper: #e9e8e4; /* page background: ash */
+  --card: #f7f6f2; /* rows, boxes, navbar: off-white, not pure white */
+  --ink: #1f2124; /* main text */
+  --muted: #6b6e73; /* secondary text */
+  --line: #d6d4ce; /* borders */
+  --brand: #2a2d31; /* buttons and active chips: charcoal */
+  --brand-strong: #111316;
+  --brand-soft: #dedcd6; /* small tags */
+  --on-brand: #f7f6f2;
+  --accent: #c4682a; /* only used for the "New" label */
+  --accent-soft: #f0e1d1;
+  --accent-ink: #7a3f12;
+  --hot: #a8332a; /* deadlines that are close */
+  --hot-soft: #f1d9d5;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-hot: var(--hot);
+  --color-hot-soft: var(--hot-soft);
+
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Small animations ---------- */
+@theme {
+  --animate-rise: rise 0.35s ease-out both;
+  --animate-fade: fade 0.25s ease-out both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

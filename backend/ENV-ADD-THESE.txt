@@ -1,0 +1,15 @@
+Add these lines to backend/.env (keep the lines you already have).
+
+# --- Telegram (the same values you used in collector/.env) ---
+TG_API_ID=
+TG_API_HASH=
+TG_SESSION=
+# the channel usernames, separated by commas, no @ and no spaces
+TG_CHANNELS=tohire_ng,channel_two,channel_three
+
+# The admin login is NOT in .env. Create it with:  node scripts/create-admin.js
+# If you added ADMIN_USERNAME / ADMIN_PASSWORD_HASH / ADMIN_JWT_SECRET before, delete those 3 lines.
+
+# --- Only when the site is live ---
+# CORS_ORIGINS=https://yoursite.com,https://admin.yoursite.com
+# TRUST_PROXY=1

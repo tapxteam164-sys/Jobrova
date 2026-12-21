@@ -1,0 +1,19 @@
+{
+  "name": "collector",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+     "login": "node login.js",
+    "collect": "node src/collect.js"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "dotenv": "^18.0.10",
+    "input": "^1.0.1",
+    "prisma": "^6.19.3",
+    "telegram": "^2.26.22"
+  }
+}
