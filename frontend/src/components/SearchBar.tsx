@@ -6,10 +6,11 @@ type Props = {
   value: string; // the search currently in the URL
   live: boolean; // true on the home page: search while typing
   resetKey: string; // changes when the page changes
+  placeholder?: string;
   onSearch: (q: string) => void;
 };
 
-export default function SearchBar({ value, live, resetKey, onSearch }: Props) {
+export default function SearchBar({ value, live, resetKey, onSearch, placeholder = "Search jobs, e.g. accountant Lagos" }: Props) {
   const [text, setText] = useState(value);
   const debounced = useDebounce(text, 400);
   const lastSent = useRef(value);
@@ -57,7 +58,7 @@ export default function SearchBar({ value, live, resetKey, onSearch }: Props) {
       <input
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Search jobs, e.g. accountant Lagos"
+        placeholder={placeholder}
         aria-label="Search jobs"
         enterKeyHint="search"
         className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-[15px] outline-none placeholder:text-muted/70"

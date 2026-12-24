@@ -1,15 +1,15 @@
 Add these lines to backend/.env (keep the lines you already have).
 
-# --- Telegram (the same values you used in collector/.env) ---
-TG_API_ID=
-TG_API_HASH=
-TG_SESSION=
-# the channel usernames, separated by commas, no @ and no spaces
-TG_CHANNELS=tohire_ng,channel_two,channel_three
+# --- Social media posting ---
+SOCIAL_BRAND=Jobrova
 
-# The admin login is NOT in .env. Create it with:  node scripts/create-admin.js
-# If you added ADMIN_USERNAME / ADMIN_PASSWORD_HASH / ADMIN_JWT_SECRET before, delete those 3 lines.
+# Telegram: the bot token from @BotFather and your channel username
+SOCIAL_TELEGRAM_BOT_TOKEN=
+SOCIAL_TELEGRAM_CHANNEL=@your_channel_username
 
-# --- Only when the site is live ---
-# CORS_ORIGINS=https://yoursite.com,https://admin.yoursite.com
-# TRUST_PROXY=1
+# Facebook: run  node scripts/facebook-token.js  and paste the 2 lines it prints
+SOCIAL_FACEBOOK_PAGE_ID=
+SOCIAL_FACEBOOK_PAGE_TOKEN=
+
+# Optional: the link people are sent to (default: https://t.me/<your channel>)
+# SOCIAL_TELEGRAM_LINK=https://t.me/your_channel_username

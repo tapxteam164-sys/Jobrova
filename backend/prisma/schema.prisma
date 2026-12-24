@@ -12,12 +12,15 @@ model Job {
   sourceChannel String    @map("source_channel")
   messageId     Int       @map("message_id")
   part          Int       @default(0)
+  kind          String    @default("local") // local = Nigeria jobs (Telegram) | remote = remote jobs (APIs)
   title         String?
   company       String?
   location      String?
   salary        String?
   deadline      DateTime? @db.Date
   category      String?
+  region        String? // remote jobs: Worldwide | Africa | EMEA (always open to Nigeria)
+  jobType       String?   @map("job_type") // Full-time, Contract...
   applyEmail    String?   @map("apply_email")
   applyLink     String?   @map("apply_link")
   applyPhone    String?   @map("apply_phone")
@@ -30,6 +33,7 @@ model Job {
   @@unique([sourceChannel, messageId, part])
   @@index([postedAt(sort: Desc)])
   @@index([createdAt])
+  @@index([kind, postedAt(sort: Desc)])
   @@map("jobs")
 }
 
@@ -101,4 +105,34 @@ model AppSetting {
   value String
 
   @@map("app_settings")
+}
+
+// One row each time you press "Fetch remote jobs" in the admin page
+model RemoteRun {
+  id         Int       @id @default(autoincrement())
+  startedAt  DateTime  @default(now()) @map("started_at")
+  finishedAt DateTime? @map("finished_at")
+  status     String // running | done | failed
+  saved      Int       @default(0)
+  summary    Json?
+  error      String?
+
+  @@map("remote_runs")
+}
+
+// Every time a job is posted to social media (or the post failed)
+model SocialPost {
+  id         Int      @id @default(autoincrement())
+  jobId      Int      @map("job_id")
+  platform   String // telegram | facebook | x
+  status     String // sent | failed
+  externalId String?  @map("external_id")
+  url        String?
+  error      String?
+  payload    Json? // what was sent, so a failed post can be retried
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([jobId, platform])
+  @@index([createdAt])
+  @@map("social_posts")
 }

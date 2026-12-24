@@ -1,4 +1,5 @@
 import type { JobDetail } from "../types";
+import { SOURCES } from "./config";
 
 export type ApplyMethod = {
   kind: "email" | "link" | "whatsapp" | "phone";
@@ -32,6 +33,13 @@ function host(url: string): string {
 export function applyMethods(job: JobDetail): ApplyMethod[] {
   const title = job.title ?? "this position";
   const out: ApplyMethod[] = [];
+
+  // Remote jobs: you apply on the page of the site the job came from
+  if (job.kind === "remote") {
+    const source = SOURCES[job.sourceChannel]?.name ?? "the original site";
+    if (job.applyLink) out.push({ kind: "link", label: `Apply on ${source}`, href: job.applyLink, detail: host(job.applyLink) });
+    return out;
+  }
 
   if (job.applyLink) {
     out.push({ kind: "link", label: linkLabel(job.applyLink), href: job.applyLink, detail: host(job.applyLink) });

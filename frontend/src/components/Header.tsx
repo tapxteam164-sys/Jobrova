@@ -1,19 +1,22 @@
 import { useCallback } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { SITE_NAME } from "../lib/config";
+import { useSaved } from "../lib/saved";
 import SearchBar from "./SearchBar";
 
 export default function Header() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const onHome = pathname === "/";
-  const q = onHome ? params.get("q") ?? "" : "";
+  const { count } = useSaved();
 
-  // Home page: change the search in the address. Other pages: go to the home page with it.
+  const onList = pathname === "/" || pathname === "/remote";
+  const q = onList ? params.get("q") ?? "" : "";
+
+  // On a job list: change the search in the address. Elsewhere: go to the list the visitor was last on.
   const onSearch = useCallback(
     (value: string) => {
-      if (onHome) {
+      if (onList) {
         setParams(
           (prev) => {
             const p = new URLSearchParams(prev);
@@ -24,11 +27,20 @@ export default function Header() {
           { replace: true }
         );
       } else if (value) {
-        navigate(`/?q=${encodeURIComponent(value)}`);
+        let tab = "/";
+        try {
+          if (sessionStorage.getItem("nj_tab") === "remote") tab = "/remote";
+        } catch {
+          /* ignore */
+        }
+        navigate(`${tab}?q=${encodeURIComponent(value)}`);
       }
     },
-    [onHome, setParams, navigate]
+    [onList, setParams, navigate]
   );
+
+  const link = (path: string) =>
+    `underline-offset-4 hover:underline ${pathname === path ? "font-semibold underline" : "text-muted hover:text-ink"}`;
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-card/95 backdrop-blur">
@@ -37,15 +49,24 @@ export default function Header() {
           {SITE_NAME}
         </Link>
 
-        <div className="order-3 w-full md:order-2 md:w-auto md:flex-1 md:max-w-xl">
-          <SearchBar value={q} live={onHome} resetKey={pathname} onSearch={onSearch} />
+        <div className="order-3 w-full md:order-2 md:w-auto md:max-w-xl md:flex-1">
+          <SearchBar
+            value={q}
+            live={onList}
+            resetKey={pathname}
+            onSearch={onSearch}
+            placeholder={pathname === "/remote" ? "Search remote jobs, e.g. designer" : "Search jobs, e.g. accountant Lagos"}
+          />
         </div>
 
-        <nav className="order-2 ml-auto text-sm md:order-3 md:ml-0">
-          <Link
-            to="/about"
-            className={`underline-offset-4 hover:underline ${pathname === "/about" ? "font-semibold underline" : "text-muted hover:text-ink"}`}
-          >
+        <nav className="order-2 ml-auto flex items-center gap-5 text-sm md:order-3 md:ml-0">
+          <Link to="/saved" className={`flex items-center gap-1.5 ${link("/saved")}`}>
+            Saved
+            {count > 0 && (
+              <span className="rounded bg-brand px-1.5 py-0.5 text-xs font-semibold text-on-brand no-underline">{count}</span>
+            )}
+          </Link>
+          <Link to="/about" className={link("/about")}>
             About
           </Link>
         </nav>

@@ -8,7 +8,7 @@ import ScrollTopButton from "./ScrollTopButton";
 
 export default function Layout() {
   const { pathname } = useLocation();
-  const { fresh, show } = useNewJobs(pathname === "/");
+  const { fresh, show } = useNewJobs(pathname === "/" || pathname === "/remote");
   useTracking();
 
   return (

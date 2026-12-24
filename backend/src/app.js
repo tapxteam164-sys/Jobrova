@@ -13,7 +13,7 @@ const origins = (process.env.CORS_ORIGINS || "")
   .map((s) => s.trim())
   .filter(Boolean);
 app.use(cors(origins.length ? { origin: origins } : undefined));
-app.use(express.json({ limit: "20kb" }));
+app.use(express.json({ limit: "100kb" }));
 
 app.use("/api", routes);
 

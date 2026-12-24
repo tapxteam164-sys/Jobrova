@@ -60,8 +60,10 @@ export async function listJobs(req, res) {
     const page = Math.max(1, parseInt(req.query.page) || 1);
     const q = String(req.query.q || "").trim().slice(0, 80);
     const day = String(req.query.day || "");
+    const kind = ["local", "remote"].includes(req.query.kind) ? req.query.kind : "";
 
     const where = {};
+    if (kind) where.kind = kind;
     if (day) {
       const range = DAY_RE.test(day) && lagosDayRange(day);
       if (!range) return res.status(400).json({ error: "Bad day" });
@@ -80,6 +82,7 @@ export async function listJobs(req, res) {
         where,
         select: {
           id: true,
+          kind: true,
           title: true,
           company: true,
           location: true,

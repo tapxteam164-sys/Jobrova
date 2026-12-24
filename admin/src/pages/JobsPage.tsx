@@ -11,6 +11,7 @@ type Pending = { title: string; body: string; label: string; run: () => Promise<
 export default function JobsPage() {
   const qc = useQueryClient();
   const [day, setDay] = useState("");
+  const [kind, setKind] = useState("");
   const [text, setText] = useState("");
   const q = useDebounceValue(text, 400);
   const [page, setPage] = useState(1);
@@ -21,12 +22,12 @@ export default function JobsPage() {
   useEffect(() => {
     setPage(1);
     setSelected(new Set());
-  }, [day, q]);
+  }, [day, q, kind]);
 
   const days = useQuery({ queryKey: ["days"], queryFn: () => api<DayCount[]>("/api/admin/jobs/days") });
   const list = useQuery({
-    queryKey: ["jobs", day, q, page],
-    queryFn: () => api<JobsList>(`/api/admin/jobs?page=${page}&day=${encodeURIComponent(day)}&q=${encodeURIComponent(q)}`),
+    queryKey: ["jobs", day, q, kind, page],
+    queryFn: () => api<JobsList>(`/api/admin/jobs?page=${page}&day=${encodeURIComponent(day)}&q=${encodeURIComponent(q)}&kind=${kind}`),
     placeholderData: (prev) => prev,
   });
 
@@ -63,6 +64,14 @@ export default function JobsPage() {
       </p>
 
       <div className="mt-5 flex flex-wrap items-end gap-3">
+        <label className="text-sm">
+          <span className="block text-muted">Type</span>
+          <select value={kind} onChange={(e) => setKind(e.target.value)} className="mt-1 h-10 rounded-md border border-line bg-card px-3">
+            <option value="">All jobs</option>
+            <option value="local">Nigeria jobs</option>
+            <option value="remote">Remote jobs</option>
+          </select>
+        </label>
         <label className="text-sm">
           <span className="block text-muted">Collected on</span>
           <select value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 h-10 rounded-md border border-line bg-card px-3">
@@ -141,7 +150,7 @@ export default function JobsPage() {
                 />
               </th>
               <th className="p-3">Job</th>
-              <th className="p-3">Channel</th>
+              <th className="p-3">Source</th>
               <th className="p-3">Collected</th>
               <th className="p-3">Posted</th>
               <th className="p-3" />
@@ -157,7 +166,10 @@ export default function JobsPage() {
                   <a href={`${SITE_URL}/job/${j.id}`} target="_blank" rel="noopener noreferrer" className="font-medium underline-offset-4 hover:underline">
                     {j.title ?? "Untitled"}
                   </a>
-                  <p className="text-xs text-muted">{[j.company, j.location].filter(Boolean).join(" · ") || "-"}</p>
+                  <p className="text-xs text-muted">
+                    <span className="mr-1.5 rounded bg-brand-soft px-1.5 py-0.5">{j.kind === "remote" ? "Remote" : "Nigeria"}</span>
+                    {[j.company, j.location].filter(Boolean).join(" · ") || "-"}
+                  </p>
                 </td>
                 <td className="p-3 text-muted">{j.sourceChannel}</td>
                 <td className="whitespace-nowrap p-3">{fmtDateTime(j.createdAt)}</td>

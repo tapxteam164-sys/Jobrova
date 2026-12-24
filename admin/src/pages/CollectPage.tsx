@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { api } from "../lib/api";
+import RemotePanel from "../components/RemotePanel";
 import { fmtDateTime } from "../lib/format";
 import type { CollectRun, CollectStatus } from "../types";
 
@@ -62,6 +63,7 @@ export default function CollectPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold">Collect jobs</h1>
+      <h2 className="mt-6 text-lg font-semibold">Nigeria jobs (Telegram)</h2>
       <p className="mt-2 max-w-2xl text-sm text-muted">
         Press the button to read your Telegram channels now. New jobs are saved and show on the website straight away. Only posts that are new since
         the last time are read.
@@ -105,7 +107,9 @@ export default function CollectPage() {
         )}
       </div>
 
-      <h2 className="mt-8 text-lg font-semibold">Earlier runs</h2>
+      <RemotePanel />
+
+      <h2 className="mt-8 text-lg font-semibold">Earlier Telegram runs</h2>
       <div className="mt-3 space-y-3">
         {data?.runs.length === 0 && <p className="text-sm text-muted">No runs yet.</p>}
         {data?.runs.map((run) => (

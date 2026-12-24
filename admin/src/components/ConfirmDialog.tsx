@@ -6,9 +6,11 @@ type Props = {
   confirmLabel: string;
   onConfirm: () => Promise<void>;
   onCancel: () => void;
+  tone?: "danger" | "normal";
+  busyLabel?: string;
 };
 
-export default function ConfirmDialog({ title, body, confirmLabel, onConfirm, onCancel }: Props) {
+export default function ConfirmDialog({ title, body, confirmLabel, onConfirm, onCancel, tone = "danger", busyLabel = "Deleting..." }: Props) {
   const [busy, setBusy] = useState(false);
 
   async function go() {
@@ -29,8 +31,8 @@ export default function ConfirmDialog({ title, body, confirmLabel, onConfirm, on
           <button onClick={onCancel} disabled={busy} className="rounded-md border border-line px-4 py-2 text-sm hover:border-brand">
             Cancel
           </button>
-          <button onClick={go} disabled={busy} className="rounded-md bg-bad px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60">
-            {busy ? "Deleting..." : confirmLabel}
+          <button onClick={go} disabled={busy} className={`rounded-md px-4 py-2 text-sm font-semibold hover:opacity-90 disabled:opacity-60 ${tone === "danger" ? "bg-bad text-white" : "bg-brand text-on-brand"}`}>
+            {busy ? busyLabel : confirmLabel}
           </button>
         </div>
       </div>

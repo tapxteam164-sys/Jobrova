@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { getCounts, getFacets } from "../controllers/facets.controller.js";
 import { track } from "../controllers/track.controller.js";
 import { trackLimiter } from "../middleware/limits.js";
 import { currentVersion, refreshVersion } from "../utils/cache.js";
@@ -20,6 +21,9 @@ router.get("/version", async (req, res) => {
 });
 
 router.post("/track", trackLimiter, track);
+
+router.get("/facets", getFacets);
+router.get("/counts", getCounts);
 
 router.use("/jobs", jobsRoutes);
 router.use("/categories", categoriesRoutes);

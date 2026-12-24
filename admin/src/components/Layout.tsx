@@ -23,6 +23,9 @@ export default function Layout() {
             <NavLink to="/jobs" className={link}>
               Manage jobs
             </NavLink>
+            <NavLink to="/social" className={link}>
+              Social posts
+            </NavLink>
           </nav>
           <div className="order-2 ml-auto flex items-center gap-4 text-sm sm:order-3">
             <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className="text-muted underline-offset-4 hover:text-ink hover:underline">

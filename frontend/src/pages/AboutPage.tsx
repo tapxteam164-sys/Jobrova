@@ -1,5 +1,5 @@
 import { usePageTitle } from "../hooks/usePageTitle";
-import { CONTACT_EMAIL, SITE_NAME } from "../lib/config";
+import { CONTACT_EMAIL, SITE_NAME, SOURCES } from "../lib/config";
 
 export default function AboutPage() {
   usePageTitle("About");
@@ -21,6 +21,13 @@ export default function AboutPage() {
         <li className="pl-1">You apply directly with the employer. We are not part of the hiring.</li>
       </ol>
 
+      <h2 className="mt-10 text-lg font-semibold">Nigeria Jobs and Remote Jobs</h2>
+      <p className="mt-3 leading-relaxed">
+        <strong>Nigeria Jobs</strong> are jobs in Nigeria, collected from public job channels. <strong>Remote Jobs</strong> are jobs
+        you can do from home. We only list remote jobs that are open to applicants in Nigeria, and you apply on the website where
+        the job was posted. Save any job with the bookmark and find it again under Saved.
+      </p>
+
       <h2 className="mt-10 text-lg font-semibold">Stay safe</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-muted">
         <li className="pl-1">Never pay money to get a job or to have your application seen.</li>
@@ -31,7 +38,15 @@ export default function AboutPage() {
 
       <h2 className="mt-10 text-lg font-semibold">Where the jobs come from</h2>
       <p className="mt-3 leading-relaxed">
-        Every job shows the public channel it came from. We do not own these posts, and we cannot confirm every
+        Remote jobs come from{" "}
+        <a href={SOURCES.jobicy.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+          {SOURCES.jobicy.name}
+        </a>{" "}
+        and{" "}
+        <a href={SOURCES.remoteok.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+          {SOURCES.remoteok.name}
+        </a>
+        . Every Nigeria job shows the public channel it came from. We do not own these posts, and we cannot confirm every
         detail, so always check with the employer.
         {CONTACT_EMAIL && (
           <>

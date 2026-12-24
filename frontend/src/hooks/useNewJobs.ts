@@ -6,6 +6,7 @@ import { fetchVersion } from "../lib/api";
 // If yes: at the top of the home page the list refreshes by itself,
 // further down a small "New jobs" button appears so the page does not jump.
 export function useNewJobs(onHome: boolean) {
+  // onHome = the visitor is on one of the two job lists
   const qc = useQueryClient();
   const [fresh, setFresh] = useState(false);
   const seen = useRef<number | null>(null);
@@ -23,6 +24,9 @@ export function useNewJobs(onHome: boolean) {
     qc.invalidateQueries({ queryKey: ["jobs"] });
     qc.invalidateQueries({ queryKey: ["categories"] });
     qc.invalidateQueries({ queryKey: ["job"] });
+    qc.invalidateQueries({ queryKey: ["counts"] });
+    qc.invalidateQueries({ queryKey: ["facets"] });
+    qc.invalidateQueries({ queryKey: ["saved"] });
   }, [qc]);
 
   useEffect(() => {

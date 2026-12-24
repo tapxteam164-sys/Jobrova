@@ -5,6 +5,7 @@ import CollectPage from "./pages/CollectPage";
 import JobsPage from "./pages/JobsPage";
 import LoginPage from "./pages/LoginPage";
 import OverviewPage from "./pages/OverviewPage";
+import SocialPage from "./pages/SocialPage";
 
 function Protected() {
   const { loggedIn } = useAuth();
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/" element={<OverviewPage />} />
         <Route path="/collect" element={<CollectPage />} />
         <Route path="/jobs" element={<JobsPage />} />
+        <Route path="/social" element={<SocialPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

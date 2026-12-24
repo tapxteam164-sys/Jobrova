@@ -2,6 +2,7 @@ import { Check, Copy, ExternalLink, Mail, MessageCircle, Phone } from "lucide-re
 import { useState } from "react";
 import { applyMethods } from "../lib/apply";
 import type { ApplyMethod } from "../lib/apply";
+import { SOURCES } from "../lib/config";
 import type { JobDetail } from "../types";
 
 const ICONS = {
@@ -33,7 +34,7 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-function MethodRow({ m, primary }: { m: ApplyMethod; primary: boolean }) {
+function MethodRow({ m, primary, follow }: { m: ApplyMethod; primary: boolean; follow: boolean }) {
   const Icon = ICONS[m.kind];
   const external = m.kind === "link" || m.kind === "whatsapp";
   return (
@@ -41,7 +42,7 @@ function MethodRow({ m, primary }: { m: ApplyMethod; primary: boolean }) {
       <div className="flex items-center gap-2">
         <a
           href={m.href}
-          {...(external ? { target: "_blank", rel: "noopener noreferrer nofollow" } : {})}
+          {...(external ? { target: "_blank", rel: follow ? "noopener noreferrer" : "noopener noreferrer nofollow" } : {})}
           className={`flex h-10 flex-1 items-center justify-center gap-2 rounded-md text-sm font-semibold transition active:scale-[0.98] ${
             primary
               ? "bg-brand text-on-brand hover:bg-brand-strong"
@@ -60,6 +61,8 @@ function MethodRow({ m, primary }: { m: ApplyMethod; primary: boolean }) {
 
 export default function ApplyCard({ job }: { job: JobDetail }) {
   const methods = applyMethods(job);
+  const remote = job.kind === "remote";
+  const source = SOURCES[job.sourceChannel]?.name ?? "the original site";
 
   return (
     <aside id="apply" className="rounded-lg border border-line bg-card p-5">
@@ -68,13 +71,17 @@ export default function ApplyCard({ job }: { job: JobDetail }) {
       {methods.length > 0 ? (
         <div className="mt-4 space-y-3">
           {methods.map((m, i) => (
-            <MethodRow key={m.kind + m.href} m={m} primary={i === 0} />
+            <MethodRow key={m.kind + m.href} m={m} primary={i === 0} follow={remote} />
           ))}
         </div>
       ) : (
         <p className="mt-3 text-sm text-muted">
           No apply contact was found. Please read the full post for how to apply.
         </p>
+      )}
+
+      {remote && methods.length > 0 && (
+        <p className="mt-4 text-xs leading-relaxed text-muted">You will apply on the website of {source}.</p>
       )}
 
       <p className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-muted">

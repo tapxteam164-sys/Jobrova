@@ -14,8 +14,8 @@ export function useTracking() {
 
   // Wait 1.5s so a search being typed is counted once, not for every letter
   useEffect(() => {
-    if (pathname !== "/" || !q) return;
-    const t = setTimeout(() => track({ type: "search", path: "/", term: q }), 1500);
+    if ((pathname !== "/" && pathname !== "/remote") || !q) return;
+    const t = setTimeout(() => track({ type: "search", path: pathname, term: q }), 1500);
     return () => clearTimeout(t);
   }, [pathname, q]);
 }

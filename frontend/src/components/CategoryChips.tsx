@@ -1,15 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchCategories } from "../lib/api";
+import type { JobKind } from "../types";
 
 type Props = {
+  kind: JobKind;
   active: string;
   onSelect: (category: string) => void;
 };
 
-export default function CategoryChips({ active, onSelect }: Props) {
+export default function CategoryChips({ kind, active, onSelect }: Props) {
   const { data } = useQuery({
-    queryKey: ["categories"],
-    queryFn: fetchCategories,
+    queryKey: ["categories", kind],
+    queryFn: () => fetchCategories(kind),
     staleTime: 10 * 60 * 1000,
   });
 

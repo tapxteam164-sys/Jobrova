@@ -6,9 +6,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./index.css";
 import Layout from "./components/Layout";
 import AboutPage from "./pages/AboutPage";
-import HomePage from "./pages/HomePage";
+import ListPage from "./pages/ListPage";
 import JobPage from "./pages/JobPage";
 import NotFound from "./pages/NotFound";
+import SavedPage from "./pages/SavedPage";
 
 // React Query keeps results in the visitor's memory, so going back to a page
 // or repeating a search is instant and does not call the API again.
@@ -27,7 +28,9 @@ const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
-      { path: "/", element: <HomePage /> },
+      { path: "/", element: <ListPage kind="local" /> },
+      { path: "/remote", element: <ListPage kind="remote" /> },
+      { path: "/saved", element: <SavedPage /> },
       { path: "/job/:id", element: <JobPage /> },
       { path: "/about", element: <AboutPage /> },
       { path: "*", element: <NotFound /> },
